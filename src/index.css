@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-lcd: 'Chakra Petch', 'JetBrains Mono', monospace;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+  }
+}
+
+.font-lcd {
+  font-family: var(--font-lcd);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile keycap press feel */
+.keycap {
+  transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 80ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 120ms ease;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.keycap:active,
+.keycap[data-pressed='true'] {
+  transform: translateY(2px);
+}
+
+/* Subtle matte texture for calculator body */
+.chassis-surface {
+  background: linear-gradient(168deg, #212328 0%, #17181c 28%, #131418 100%);
+}
+
+/* Photovoltaic solar window texture */
+.solar-panel {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 210, 175, 0.06) 0px,
+      rgba(255, 210, 175, 0.06) 1px,
+      transparent 1px,
+      transparent 14px
+    ),
+    linear-gradient(180deg, #241914 0%, #1c1310 55%, #2b1d17 100%);
+}
+
+/* LCD scanline / crystalline sheen */
+.lcd-light {
+  background: radial-gradient(ellipse at 50% 35%, #cdd9c5 0%, #c0ceb7 68%, #b3c2aa 100%);
+  color: #131814;
+}
+
+.lcd-dark {
+  background: radial-gradient(ellipse at 50% 35%, #19241d 0%, #131b16 70%, #0e1410 100%);
+  color: #d8ecd0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keycap {
+    transition: none;
+  }
+}
