@@ -1,0 +1,6 @@
+{
+  "name": "PRO CALCULATOR",
+  "description": "Professional Casio-inspired matte black desktop calculator with 14-digit LCD display, memory, grand total, tax, markup, recheck, and calculation history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
