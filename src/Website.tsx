@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from 'react';
-import App from './App';
+import { App } from './App';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
