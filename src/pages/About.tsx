@@ -26,7 +26,17 @@ export default function About() {
 
       <h2 className="text-xl font-semibold text-gray-50 mt-6 mb-2">Get in Touch</h2>
       <p>
-        We continuously improve Pro Calculator based on user feedback. If you find a bug, want to suggest a new feature, or have general questions, please visit our <strong className="text-amber-400">Contact Us</strong> page.
+              <h2 className="text-xl font-semibold text-gray-50 mt-6 mb-2">Get in Touch</h2>
+      <p>
+        We continuously improve Pro Calculator based on user feedback. If you find a bug, want to suggest a new feature, or have general questions, please visit our{" "}
+        <a
+          href="#/contact"
+          className="text-amber-400 underline hover:text-amber-300"
+        >
+          Contact Us
+        </a>{" "}
+        page.
+      </p>
       </p>
     </section>
   );
