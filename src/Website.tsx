@@ -38,7 +38,6 @@ export default function Website() {
     case '#/terms':
       content = <Terms />;
       break;
-    default:
           default:
       content = (
         <>
