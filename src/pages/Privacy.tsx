@@ -39,7 +39,7 @@ export default function Privacy() {
       <p>
         If you have any questions about this Privacy Policy, please contact us at{" "}
         <a
-          href="mailto:your-email@example.com"
+          href="mailto:saubhagya1983@gmail.com"
           className="text-amber-400 underline hover:text-amber-300"
         >
           your-email@example.com
