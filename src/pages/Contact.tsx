@@ -14,7 +14,7 @@ export default function Contact() {
           href="mailto:your-email@example.com"
           className="text-amber-400 underline hover:text-amber-300"
         >
-          your-saubhagya1983@gmail.com
+          saubhagya1983@gmail.com
         </a>
       </p>
 
