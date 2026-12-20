@@ -35,14 +35,43 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Build APK
+      - name: Generate Release Keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore calcuglobal-release.keystore \
+            -alias calcuglobal \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass CalcuGlobal2026! \
+            -keypass CalcuGlobal2026! \
+            -dname "CN=CalcuGlobal, OU=App, O=CalcuGlobal, L=Lalitpur, S=Bagmati, C=NP"
+
+      - name: Build & Sign Release APK
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease
+          BUILD_TOOLS=$(ls $ANDROID_HOME/build-tools | sort -V | tail -n 1)
+          $ANDROID_HOME/build-tools/$BUILD_TOOLS/zipalign -v 4 \
+            app/build/outputs/apk/release/app-release-unsigned.apk \
+            app-release-aligned.apk
+          $ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner sign \
+            --ks ../calcuglobal-release.keystore \
+            --ks-key-alias calcuglobal \
+            --ks-pass pass:CalcuGlobal2026! \
+            --key-pass pass:CalcuGlobal2026! \
+            --out app-release-signed.apk \
+            app-release-aligned.apk
 
-      - name: Upload APK artifact
+      - name: Upload Signed Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: CalcuGlobal-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: CalcuGlobal-Release-APK
+          path: android/app-release-signed.apk
+
+      - name: Upload Keystore (Save this safely!)
+        uses: actions/upload-artifact@v4
+        with:
+          name: CalcuGlobal-Keystore
+          path: calcuglobal-release.keystore
