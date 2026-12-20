@@ -35,6 +35,35 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Add Start.io SDK (App ID 211970283)
+        run: |
+          # 1. Add Start.io SDK dependency
+          sed -i '/dependencies {/a \    implementation "com.startapp:inapp-sdk:5.0.2"' android/app/build.gradle
+
+          # 2. Add permissions and App ID to AndroidManifest.xml
+          sed -i '/<application/i \    <uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />' android/app/src/main/AndroidManifest.xml
+          sed -i '/<\/application>/i \        <meta-data android:name="com.startapp.sdk.APPLICATION_ID" android:value="211970283" />\n        <meta-data android:name="com.startapp.sdk.RETURN_ADS_ENABLED" android:value="false" />' android/app/src/main/AndroidManifest.xml
+
+          # 3. Initialize Start.io in MainActivity.java
+          MAIN_ACT=$(find android/app/src/main/java -name "MainActivity.java")
+          cat << 'EOF' > "$MAIN_ACT"
+          package com.calcuglobal.app;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+          import com.startapp.sdk.adsbase.StartAppSDK;
+          import com.startapp.sdk.adsbase.StartAppAd;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  StartAppSDK.init(this, "211970283", false);
+                  StartAppAd.disableSplash();
+              }
+          }
+          EOF
+
       - name: Generate Release Keystore
         run: |
           keytool -genkeypair -v \
