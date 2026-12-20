@@ -1,7 +1,7 @@
 name: Build Android APK
 
 on:
-  workflow_dispatch: # GitHub Actions tab bata tapaaile click garda matra run hunchha
+  workflow_dispatch:
 
 jobs:
   build-apk:
@@ -28,16 +28,10 @@ jobs:
       - name: Build web app
         run: npm run build
 
-            - name: Install Capacitor & create Android project
+      - name: Install Capacitor & create Android project
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          cat << 'EOF' > capacitor.config.json
-          {
-            "appId": "com.calcuglobal.app",
-            "appName": "CalcuGlobal",
-            "webDir": "dist"
-          }
-          EOF
+          printf '{\n  "appId": "com.calcuglobal.app",\n  "appName": "CalcuGlobal",\n  "webDir": "dist"\n}\n' > capacitor.config.json
           npx cap add android
           npx cap sync android
 
