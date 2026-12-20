@@ -28,10 +28,16 @@ jobs:
       - name: Build web app
         run: npm run build
 
-      - name: Install Capacitor & create Android project
+            - name: Install Capacitor & create Android project
         run: |
           npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
-          npx cap init "CalcuGlobal" "com.calcuglobal.app" --web-dir=dist
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.calcuglobal.app",
+            "appName": "CalcuGlobal",
+            "webDir": "dist"
+          }
+          EOF
           npx cap add android
           npx cap sync android
 
