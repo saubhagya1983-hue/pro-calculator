@@ -58,8 +58,8 @@ jobs:
               @Override
               public void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-                  StartAppSDK.init(this, "211970283", false);
-                  StartAppAd.disableSplash();
+                  StartAppSDK.init(this, "211970283", true);
+                  StartAppAd.showAd(this);
               }
           }
           EOF
