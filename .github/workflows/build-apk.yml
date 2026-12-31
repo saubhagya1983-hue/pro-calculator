@@ -63,22 +63,13 @@ jobs:
               }
           }
           EOF
-
-      - name: Generate Release Keystore
+      - name: Restore Existing Keystore
         run: |
-          keytool -genkeypair -v \
-            -keystore calcuglobal-release.keystore \
-            -alias calcuglobal \
-            -keyalg RSA \
-            -keysize 2048 \
-            -validity 10000 \
-            -storepass CalcuGlobal2026! \
-            -keypass CalcuGlobal2026! \
-            -dname "CN=CalcuGlobal, OU=App, O=CalcuGlobal, L=Lalitpur, S=Bagmati, C=NP"
-
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > calcuglobal-release.keystore
       - name: Build & Sign Release APK
         run: |
           cd android
+                    sed -i 's/versionCode 1/versionCode 2/; s/versionName "1.0"/versionName "1.1"/' app/build.gradle
           chmod +x gradlew
           ./gradlew assembleRelease
           BUILD_TOOLS=$(ls $ANDROID_HOME/build-tools | sort -V | tail -n 1)
